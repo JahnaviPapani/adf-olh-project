@@ -1,0 +1,15 @@
+{
+	"name": "adfolhproject",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "144fb9bd-c810-47da-8f24-7b2627e00d1b",
+		"tenantId": "615ec168-fbd3-425d-a397-20a19456e8b1"
+	}
+}

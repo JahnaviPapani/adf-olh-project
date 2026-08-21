@@ -1,0 +1,6 @@
+{
+	"name": "SAP-SHIR",
+	"properties": {
+		"type": "SelfHosted"
+	}
+}

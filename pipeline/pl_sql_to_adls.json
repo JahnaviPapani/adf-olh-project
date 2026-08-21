@@ -1,0 +1,127 @@
+{
+	"name": "pl_sql_to_adls",
+	"properties": {
+		"activities": [
+			{
+				"name": "ForEach",
+				"type": "ForEach",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@pipeline().parameters.TableList",
+						"type": "Expression"
+					},
+					"isSequential": true,
+					"activities": [
+						{
+							"name": "Copy data",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "AzureSqlSource",
+									"queryTimeout": "02:00:00",
+									"partitionOption": "None"
+								},
+								"sink": {
+									"type": "DelimitedTextSink",
+									"storeSettings": {
+										"type": "AzureBlobFSWriteSettings"
+									},
+									"formatSettings": {
+										"type": "DelimitedTextWriteSettings",
+										"quoteAllText": true,
+										"fileExtension": ".txt"
+									}
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "ds_target_copy_tables",
+									"type": "DatasetReference",
+									"parameters": {
+										"TableName": {
+											"value": "@item().TableName",
+											"type": "Expression"
+										},
+										"SchemaName": {
+											"value": "@item().SchemaName",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "ds_bronze_copy_tables",
+									"type": "DatasetReference",
+									"parameters": {
+										"TableName": {
+											"value": "@item().TableName",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"parameters": {
+			"TableList": {
+				"type": "array",
+				"defaultValue": [
+					{
+						"TableName": "glaccount_ccode",
+						"SchemaName": "dbo"
+					},
+					{
+						"TableName": "ce_acct_history",
+						"SchemaName": "dbo"
+					},
+					{
+						"TableName": "exm_cards",
+						"SchemaName": "dbo"
+					},
+					{
+						"TableName": "mara_general_material",
+						"SchemaName": "dbo"
+					},
+					{
+						"TableName": "vbap_sales_order_items",
+						"SchemaName": "dbo"
+					},
+					{
+						"TableName": "vbrk_billing_documents",
+						"SchemaName": "dbo"
+					}
+				]
+			}
+		},
+		"folder": {
+			"name": "sql"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-08-21T11:52:16Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}
